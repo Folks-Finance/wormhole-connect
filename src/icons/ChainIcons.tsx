@@ -32,6 +32,7 @@ import PLUME from './Chains/PLUME';
 import FOGO from './Chains/FOGO';
 import HyperEVM from './Chains/HYPEREVM';
 import XRPLEVM from './Chains/XRPLEVM';
+import ALGO from './Chains/ALGORAND';
 
 const iconMap: { [key in Chain]?: React.JSX.Element } = {
   Moonbeam: GLMR(),
@@ -62,6 +63,7 @@ const iconMap: { [key in Chain]?: React.JSX.Element } = {
   Fogo: FOGO(),
   HyperEVM: HyperEVM(),
   XRPLEVM: XRPLEVM(),
+  Algorand: ALGO(),
 };
 
 function isBuiltinChainIcon(icon?: Chain | string): icon is Chain {

@@ -217,4 +217,12 @@ export const MAINNET_CHAINS: ChainsConfig = {
     icon: 'XRPLEVM',
     symbol: 'XRP',
   },
+  Algorand: {
+    displayName: 'Algorand',
+    sdkName: 'Algorand',
+    explorerUrl: 'https://lora.algokit.io/mainnet',
+    explorerName: 'Algoexplorer',
+    icon: 'Algorand',
+    symbol: 'ALGO',
+  },
 };

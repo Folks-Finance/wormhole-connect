@@ -1,7 +1,10 @@
 import type { ChainConfig } from 'config/types';
 import type { Wallet } from '@wormhole-labs/wallet-aggregator-core';
 import { WalletState } from '@wormhole-labs/wallet-aggregator-core';
-
+import type {
+  AlgorandUnsignedTransaction,
+  AlgorandChains,
+} from '@wormhole-foundation/sdk-algorand';
 import config from 'config';
 
 export * from './types';
@@ -85,6 +88,13 @@ export const signAndSendTransaction = async (
       wallet,
     );
     return tx.id;
+  } else if (platform === 'Algorand') {
+    const algorand = await import('utils/wallet/algorand');
+    const signature = await algorand.signAndSendTransaction(
+      request as AlgorandUnsignedTransaction<Network, AlgorandChains>,
+      wallet,
+    );
+    return signature;
   } else {
     throw new Error('unimplemented');
   }
@@ -157,8 +167,12 @@ export const getWalletOptions = async (
     return Object.values(mapWallets(suiOptions, platform));
   } else if (platform === 'Aptos') {
     const aptosWallet = await import('utils/wallet/aptos');
-    const aptosOptions = await aptosWallet.fetchOptions();
+    const aptosOptions = aptosWallet.fetchOptions();
     return Object.values(mapWallets(aptosOptions, platform));
+  } else if (platform === 'Algorand') {
+    const algorandWallet = await import('utils/wallet/algorand');
+    const algorandOptions = await algorandWallet.fetchOptions(chain.sdkName);
+    return Object.values(mapWallets(algorandOptions, platform));
   }
   return [];
 };

@@ -67,6 +67,7 @@ export enum TokenIcon {
   'FOGO',
   'HYPE',
   'XRP',
+  'ALGORAND' = 'Algorand',
 }
 
 // Used in bridging components

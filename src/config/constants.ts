@@ -9,17 +9,18 @@ export const CONNECT_GIT_HASH =
   import.meta.env.REACT_APP_CONNECT_GIT_HASH || 'unknown';
 
 export const CHAIN_ORDER: Chain[] = [
+  'Algorand',
   'Ethereum',
-  'Solana',
   'Arbitrum',
+  'Avalanche',
   'Base',
   'Sui',
   'Bsc',
+  'Polygon',
+  'Solana',
   'Optimism',
   'Unichain',
   'Fantom',
-  'Polygon',
-  'Avalanche',
   'Celo',
   'Moonbeam',
   'Klaytn',
