@@ -780,7 +780,10 @@ export const MAINNET_TOKENS: TokenConfig[] = [
   {
     symbol: 'ALGO',
     decimals: 6,
-    icon: TokenIcon.ALGORAND,
-    tokenId: { chain: 'Algorand', address: 'native' },
+    icon: TokenIcon.ALGO,
+    tokenId: {
+      chain: 'Algorand',
+      address: '0',
+    },
   },
 ];

@@ -98,7 +98,7 @@ const iconMap: { [key in TokenIcon]: React.JSX.Element } = {
   [TokenIcon.FOGO]: FOGO(),
   [TokenIcon.HYPE]: HYPE(),
   [TokenIcon.XRP]: XRP(),
-  [TokenIcon.ALGORAND]: ALGO(),
+  [TokenIcon.ALGO]: ALGO(),
 };
 
 function isBuiltinTokenIcon(icon?: TokenIcon | string): icon is TokenIcon {

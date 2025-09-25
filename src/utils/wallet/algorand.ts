@@ -3,8 +3,11 @@ import type { Wallet } from '@wormhole-labs/wallet-aggregator-core';
 import { PeraWallet } from '@wormhole-labs/wallet-aggregator-algorand';
 import config from 'config';
 
-import type { Chain } from '@wormhole-foundation/sdk';
-import type { SignTransactionResult } from './types';
+import type { Chain, Network } from '@wormhole-foundation/sdk';
+import type {
+  AlgorandChains,
+  AlgorandUnsignedTransaction,
+} from '@wormhole-foundation/sdk-algorand';
 
 // this might be unnecessary
 const getWalletName = (wallet: Wallet) =>
@@ -49,7 +52,7 @@ export async function signAndSendTransaction(
   // Step 1: Sign
   const signed = (await wallet.signTransaction(
     request.tx,
-  )) as SignTransactionResult;
+  )) as AlgorandUnsignedTransaction<Network, AlgorandChains>[];
 
   // Step 2: Send
   const toSend = signed
