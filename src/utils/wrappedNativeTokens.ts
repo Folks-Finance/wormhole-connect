@@ -18,6 +18,8 @@ export function getWrappedNativeToken(
     return WSOL_ADDRESS;
   }
 
+  //TODO add Algorand logic here
+
   return undefined;
 }
 

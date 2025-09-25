@@ -201,4 +201,12 @@ export const TESTNET_CHAINS: ChainsConfig = {
     explorerName: 'XRPL EVM Explorer',
     symbol: 'XRP',
   },
+  Algorand: {
+    displayName: 'Algorand',
+    sdkName: 'Algorand',
+    explorerUrl: 'https://lora.algokit.io/testnet',
+    explorerName: 'Algoexplorer',
+    icon: 'Algorand',
+    symbol: 'ALGO',
+  },
 };

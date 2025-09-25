@@ -35,6 +35,8 @@ export async function getTokenMetadataFromRpc(
       return getTokenMetadataEvm(wh, tokenId);
     case 'Sui':
       return getTokenMetadataSui(wh, tokenId);
+    case 'Algorand':
+      return getTokenMetadataAlgorand(wh, tokenId);
   }
 }
 
@@ -107,6 +109,26 @@ export async function getTokenMetadataSui(
     const platform = wh.getPlatform('Sui');
     const rpc: SuiClient = platform.getRpc(
       tokenId.chain as PlatformToChains<'Sui'>,
+    );
+    const token = await rpc.getCoinMetadata({
+      coinType: tokenId.address.toString(),
+    });
+    return { symbol: token?.symbol ?? '', name: token?.name ?? '' };
+  } catch (e) {
+    console.error(e);
+    return undefined;
+  }
+}
+
+export async function getTokenMetadataAlgorand(
+  wh: Wormhole<Network>,
+  tokenId: TokenId,
+): Promise<TokenMetadataFromRpc | undefined> {
+  try {
+    const platform = wh.getPlatform('Algorand');
+    //todo fix typing
+    const rpc: AlgorandClient = platform.getRpc(
+      tokenId.chain as PlatformToChains<'Algorand'>,
     );
     const token = await rpc.getCoinMetadata({
       coinType: tokenId.address.toString(),

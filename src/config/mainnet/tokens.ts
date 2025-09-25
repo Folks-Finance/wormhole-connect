@@ -777,4 +777,13 @@ export const MAINNET_TOKENS: TokenConfig[] = [
     decimals: 18,
     icon: TokenIcon.XRP,
   },
+  {
+    symbol: 'ALGO',
+    decimals: 6,
+    icon: TokenIcon.ALGO,
+    tokenId: {
+      chain: 'Algorand',
+      address: '0',
+    },
+  },
 ];

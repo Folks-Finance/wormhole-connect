@@ -44,6 +44,7 @@ import PLUME from './Tokens/PLUME';
 import FOGO from './Tokens/FOGO';
 import HYPE from './Tokens/HYPE';
 import XRP from './Tokens/XRP';
+import ALGO from './Tokens/ALGO';
 
 const iconMap: { [key in TokenIcon]: React.JSX.Element } = {
   [TokenIcon.WBTC]: WBTC(),
@@ -97,6 +98,7 @@ const iconMap: { [key in TokenIcon]: React.JSX.Element } = {
   [TokenIcon.FOGO]: FOGO(),
   [TokenIcon.HYPE]: HYPE(),
   [TokenIcon.XRP]: XRP(),
+  [TokenIcon.ALGO]: ALGO(),
 };
 
 function isBuiltinTokenIcon(icon?: TokenIcon | string): icon is TokenIcon {
